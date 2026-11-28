@@ -32,9 +32,17 @@
       .replace(/'/g, "&#039;");
   }
 
+  // Focus Sprint length. Time limit keeps the full exam's pace (42 min / 35 questions = 72 s each).
+  const SPRINT_QUESTIONS = 15;
+  const SPRINT_MINUTES = 18;
+
   // Display names for each exam mode. Reports saved before modes existed were full exams.
-  function modeLabels(mode) {
-    if (mode === "sprint") return { short: "10-Q Sprint", tag: "⚡ 10-Q Sprint", long: "10-Question Focus Sprint" };
+  // Sprint labels use the attempt's own length, so sprints taken when they were 10 questions still read "10-Q".
+  function modeLabels(mode, totalQuestions) {
+    if (mode === "sprint") {
+      const n = totalQuestions || SPRINT_QUESTIONS;
+      return { short: `${n}-Q Sprint`, tag: `⚡ ${n}-Q Sprint`, long: `${n}-Question Focus Sprint` };
+    }
     if (mode === "review") return { short: "Review", tag: "🔁 Missed & Flagged Review", long: "Missed & Flagged Review" };
     return { short: "35-Q Exam", tag: "35-Q Exam", long: "35-Question Practice Exam" };
   }
@@ -84,7 +92,7 @@
 
     if (nateStats.totalRepsAllTime === 0) {
       quotes.push(
-        "Hey Nate — welcome to your personal NREMT training ground. Zero judgment here: nobody sees these scores but you, and a practice question is just a rep in the gym, not a verdict on you. If 35 questions feels heavy right now, click the 10-Question Focus Sprint just to break the ice!"
+        "Hey Nate — welcome to your personal NREMT training ground. Zero judgment here: nobody sees these scores but you, and a practice question is just a rep in the gym, not a verdict on you. If 35 questions feels heavy right now, click the 15-Question Focus Sprint just to break the ice!"
       );
     } else {
       quotes.push(
@@ -97,7 +105,7 @@
     );
 
     quotes.push(
-      "Having a hard time focusing today, Nate? Don't force a marathon. Run a Quick 10-Question Focus Sprint (~10 minutes), turn on the 🎯 Focus Highlighter in the top bar so vitals pop out, and call it a win. Small consistent reps beat cramming every single time."
+      "Having a hard time focusing today, Nate? Don't force a marathon. Run a Quick 15-Question Focus Sprint (~18 minutes), turn on the 🎯 Focus Highlighter in the top bar so vitals pop out, and call it a win. Small consistent reps beat cramming every single time."
     );
 
     quotes.push(
@@ -449,7 +457,7 @@
       });
     }
 
-    // Launch Quick 10-Question Focus Sprint button in Lobby
+    // Launch Quick 15-Question Focus Sprint button in Lobby
     const btnStartSprint = document.getElementById("btn-start-sprint");
     if (btnStartSprint) {
       btnStartSprint.addEventListener("click", () => {
@@ -679,7 +687,7 @@
     if (masteryCaptionEl) {
       if (nateStats.uniqueSeenCount === 0) {
         masteryCaptionEl.textContent =
-          "0 of 400 unlocked so far — start a 10-question sprint or 35-question exam to light up this bar!";
+          "0 of 400 unlocked so far — start a 15-question sprint or 35-question exam to light up this bar!";
       } else {
         masteryCaptionEl.innerHTML = `<strong style="color:#15803d;">✓ ${nateStats.uniqueMasteredCount} Mastered</strong> &nbsp;•&nbsp; <strong style="color:#0284c7;">● ${nateStats.learningInProgressCount} In Review</strong> &nbsp;•&nbsp; ${
           nateStats.totalBankSize - nateStats.uniqueSeenCount
@@ -744,7 +752,7 @@
           0,
           savedSession.timeLimitSeconds - savedSession.elapsedSeconds
         );
-        const modeLabel = modeLabels(savedSession.mode).short;
+        const modeLabel = modeLabels(savedSession.mode, savedSession.totalQuestions).short;
         dutyDesc.innerHTML = `
           <strong>Exam Paused on Question ${qNum} of ${totalQ} (${modeLabel})</strong> with <strong>${formatDuration(
           remaining
@@ -820,14 +828,14 @@
       if (pastAttempts.length === 0) {
         attemptsContainer.innerHTML = `
           <div style="text-align:center;padding:2rem 1rem;color:var(--vue-text-muted);font-size:0.9rem;">
-            No completed sessions yet, Nate! Try a <strong>Quick 10-Question Focus Sprint</strong> or a <strong>35-Question Practice Exam</strong> to log your first reps.
+            No completed sessions yet, Nate! Try a <strong>Quick 15-Question Focus Sprint</strong> or a <strong>35-Question Practice Exam</strong> to log your first reps.
           </div>
         `;
       } else {
         attemptsContainer.innerHTML = pastAttempts
           .map((att, idx) => {
             const isReview = att.mode === "review";
-            const modeTag = modeLabels(att.mode).tag;
+            const modeTag = modeLabels(att.mode, att.totalQuestions).tag;
             return `
           <div class="attempt-item">
             <div>
@@ -876,8 +884,8 @@
         ? engine.createExamSession({ mode: "review", totalQuestions: 20 })
         : engine.createExamSession({
             mode: isSprint ? "sprint" : "full",
-            totalQuestions: isSprint ? 10 : 35,
-            timeLimitSeconds: isSprint ? 12 * 60 : 42 * 60
+            totalQuestions: isSprint ? SPRINT_QUESTIONS : 35,
+            timeLimitSeconds: isSprint ? SPRINT_MINUTES * 60 : 42 * 60
           });
     if (!session) {
       showModal({
@@ -1015,7 +1023,7 @@
       state.activeSession.timeLimitSeconds - state.activeSession.elapsedSeconds
     );
     const answeredCount = state.activeSession.responses.length;
-    const modeTag = modeLabels(state.activeSession.mode).long;
+    const modeTag = modeLabels(state.activeSession.mode, state.activeSession.totalQuestions).long;
 
     showModal({
       title: "🚒 Station Call / Duty Pause Active — Stay Safe, Nate!",
@@ -1166,7 +1174,7 @@
         session.mode === "review"
           ? "🔁 <strong>Missed &amp; Flagged Review:</strong> These are questions that got you last time. Answer one right without flagging it and it comes off your list. Still unsure? Flag it again."
           : session.mode === "sprint"
-          ? "⚡ <strong>10-Question Focus Sprint:</strong> Quick, low-stress reps, Nate. Just take it one patient at a time!"
+          ? "⚡ <strong>15-Question Focus Sprint:</strong> Quick, low-stress reps, Nate. Just take it one patient at a time!"
           : "🩺 <strong>Shift Started:</strong> One patient at a time, Nate. Tip: Click <em>🎯 Focus Highlighter</em> above if you want vitals and keywords highlighted!";
     } else if (qNum === halfMark) {
       message = `🙌 <strong>Halfway mark (${qNum} of ${totalQ})!</strong> Unclench your jaw, take a breath, and keep rolling, Nate — you're building real momentum.`;
@@ -1536,7 +1544,7 @@
     } else if (unanswered > 0) {
       const why = report.endReason === "timeout" ? "The clock ran out" : "You ended the exam";
       headline = `⏱️ ${why} with ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered`;
-      bodyText = `On the real NREMT, running out of time before finishing means you can't pass, so those ${unanswered} count as missed here too. The good news: you went ${report.totalCorrect} for ${report.totalAsked} on the questions you did answer (${report.rawAccuracy}%), and they're all banked. Next time, aim to finish: about 70 seconds per question keeps you on pace${report.mode === "sprint" ? "" : ", and a 10-Question Sprint is a great way to practice pacing"}.`;
+      bodyText = `On the real NREMT, running out of time before finishing means you can't pass, so those ${unanswered} count as missed here too. The good news: you went ${report.totalCorrect} for ${report.totalAsked} on the questions you did answer (${report.rawAccuracy}%), and they're all banked. Next time, aim to finish: about 70 seconds per question keeps you on pace${report.mode === "sprint" ? "" : ", and a 15-Question Sprint is a great way to practice pacing"}.`;
     } else if (report.passed) {
       headline = `🔥 Huge run, Nate! You hit ${report.scaledScore} (Above the 950 Passing Standard)!`;
       bodyText = `You answered ${report.totalCorrect} of ${report.totalAsked} correctly (${report.rawAccuracy}%) and forced the adaptive engine into ${hardStat.total} Hard-tier clinical scenarios (nailing ${hardStat.correct} of them). That's real NREMT readiness showing up.`;
@@ -1624,7 +1632,7 @@
     if (subheadlineEl) {
       const poolStats = engine.getQuestionPoolStats();
       subheadlineEl.textContent = `Session #${report.attemptNumber} (${
-        modeLabels(report.mode).long
+        modeLabels(report.mode, report.totalQuestions).long
       }) • Completed ${formatDateShort(report.completedAt)} • ${
         poolStats.unseenCount
       } unseen questions left in pool`;

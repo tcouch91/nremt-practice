@@ -277,9 +277,9 @@
     return 1 / (1 + Math.exp(exponent));
   }
 
-  // Create a new CAT Exam Session (supports both 35-question full practice and 10-question focus sprint)
+  // Create a new CAT Exam Session (supports both 35-question full practice and 15-question focus sprint)
   function createExamSession(options = {}) {
-    const mode = options.mode || ((options.totalQuestions || 35) <= 12 ? "sprint" : "full");
+    const mode = options.mode || ((options.totalQuestions || 35) <= 20 ? "sprint" : "full");
     // Review mode draws only from questions Nate missed or flagged last time he saw them.
     const reviewPoolIds = mode === "review" ? getReviewQueue().map((q) => q.id) : null;
     if (reviewPoolIds && reviewPoolIds.length === 0) return null;

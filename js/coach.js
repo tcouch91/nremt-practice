@@ -164,8 +164,8 @@
     return `${n} ${n === 1 ? word : pluralWord || word + "s"}`;
   }
 
-  function modeLabel(mode) {
-    if (mode === "sprint") return "10-Q Sprint";
+  function modeLabel(mode, totalQuestions) {
+    if (mode === "sprint") return `${totalQuestions || 15}-Q Sprint`;
     if (mode === "review") return "Review round";
     return "35-Q Exam";
   }
@@ -399,7 +399,7 @@
     const total = s.totalQuestions || answered;
     const started = timeOf(s.startedAt);
     els.paused.hidden = false;
-    els.paused.innerHTML = `<strong>⏸ Exam in progress:</strong> ${esc(modeLabel(s.mode))}, ${answered} of ${total} answered${
+    els.paused.innerHTML = `<strong>⏸ Exam in progress:</strong> ${esc(modeLabel(s.mode, s.totalQuestions))}, ${answered} of ${total} answered${
       answered ? ` (${correct} correct so far)` : ""
     }${started ? `, started ${esc(formatWhen(started))}` : ""}. It's saved, and he can pick it up on any of his devices.`;
   }
@@ -435,7 +435,7 @@
         <p class="c-hero-label">Latest practice score</p>
         <p class="c-hero-value">${esc(latest.scaledScore)}</p>
         <p>${resultPill(latest)}</p>
-        <p class="c-hero-meta">${esc(modeLabel(latest.mode))} · ${esc(formatWhen(attemptTime(latest)))}</p>
+        <p class="c-hero-meta">${esc(modeLabel(latest.mode, latest.totalQuestions))} · ${esc(formatWhen(attemptTime(latest)))}</p>
         <p class="c-hero-meta">${delta ? delta + " · " : ""}Best ${esc(best)} · Passing ${PASSING}</p>${endedNote}`;
     }
 
@@ -594,7 +594,7 @@
       </svg>
       <div class="c-legend-row">
         ${endedEarly ? `<span>${plural(endedEarly, "exam")} he ended early ${endedEarly === 1 ? "isn't" : "aren't"} charted (see history).</span>` : ""}
-        ${pts.some((a) => a.mode === "sprint") ? `<span>10-question sprint scores swing more than full 35-question exams.</span>` : ""}
+        ${pts.some((a) => a.mode === "sprint") ? `<span>Sprint scores swing more than full 35-question exams.</span>` : ""}
       </div>`;
 
     const svg = box.querySelector("svg");
@@ -607,7 +607,7 @@
       cross.setAttribute("x2", x(i));
       cross.setAttribute("visibility", "visible");
       const html = `<strong>${esc(formatWhen(attemptTime(a)))}</strong><br>
-        ${esc(modeLabel(a.mode))}<br>
+        ${esc(modeLabel(a.mode, a.totalQuestions))}<br>
         Score <strong>${esc(a.scaledScore)}</strong> · ${a.totalCorrect || 0} of ${a.totalAsked || 0} correct<br>
         <span class="c-tt-muted">${a.passed ? "Passed" : `Below ${PASSING}`}</span>`;
       if (clientX === undefined) {
@@ -841,7 +841,7 @@
             <details class="c-exam" data-i="${i}">
               <summary>
                 <span class="h-date">${esc(formatWhen(attemptTime(a)))}</span>
-                <span class="h-type c-col-muted">${esc(modeLabel(a.mode))}</span>
+                <span class="h-type c-col-muted">${esc(modeLabel(a.mode, a.totalQuestions))}</span>
                 <span class="h-score">${a.mode === "review" ? "—" : esc(a.scaledScore)}</span>
                 <span class="h-correct">${correctText}</span>
                 <span class="h-result">${resultPill(a)}</span>
