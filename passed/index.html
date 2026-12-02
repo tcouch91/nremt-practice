@@ -172,7 +172,7 @@ h3{margin:0}
 <section class="hero" id="hero">
   <svg id="back" aria-hidden="true"></svg>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <svg id="front" role="img" aria-label="Two ladder trucks spray a water arch with a rainbow in the mist while a shirtless cartoon firefighter waves and fireworks burst over the city at dusk"></svg>
+  <svg id="front" role="img" aria-label="Two ladder trucks spray a water arch with a rainbow in the mist while a crew of shirtless cartoon firefighters wave and fireworks burst over the city at dusk"></svg>
   <div class="hero-copy">
     <div class="title">
       <h1 aria-label="You passed, Nate."><span class="gold">You </span><span class="nw"><span class="fix"><span class="gold">better pass</span><svg class="strike" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M3 6.5C50 3 100 8.5 140 5S210 4.2 237 6"/><path pathLength="1" stroke-dasharray="1" style="animation-delay:.75s" d="M232 3.8C180 6.4 120 2.6 70 5.6S20 6.6 6 4.6"/></svg><span class="scrawl">passed</span></span><span class="gold">,</span></span><br><span class="gold">Nate.</span></h1>
@@ -429,29 +429,57 @@ function drawBack(){
   back.innerHTML=`<defs><radialGradient id="gMoon"><stop offset="0" stop-color="#fff3d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient><mask id="mMoon"><circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr)}" fill="#fff"/><circle cx="${f1(mx+mr*.42)}" cy="${f1(my-mr*.22)}" r="${f1(mr*.92)}" fill="#000"/></mask></defs>${s}`+(moonOk?`<circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr*3.2)}" fill="url(#gMoon)"/><circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr)}" fill="#fff4d8" mask="url(#mMoon)"/>`:'');
 }
 
-/* a slender, shirtless cartoon firefighter: feet at y=0, about 49 units tall, waving */
-function fireman(g){
-  const {s,gy,W,rear,len}=g,ps=s*.8,x=Math.min(W/2,rear+len+14*ps),sk='#e8b48a',sh='#c98f68';
-  const wave=RM?'':'<animateTransform attributeName="transform" type="rotate" values="0 -5.3 -34.8;-22 -5.3 -34.8;0 -5.3 -34.8" dur="1.1s" repeatCount="indefinite"/>';
-  return `<g transform="translate(${f1(x)} ${f1(gy)}) scale(${ps.toFixed(3)})">
+/* a crew of slender, shirtless cartoon firefighters: feet at y=0, about 49 units tall; each one built a little differently */
+const CREW=[
+  {sk:'#e8b48a',sh:'#c98f68',hair:'#5a3a22',hat:'#c8202d',pants:'#d6b465',h:1,w:1,arm:'wave'},
+  {sk:'#8d5a3b',sh:'#6b4128',hair:'#17131a',hat:'#2a2833',pants:'#d6b465',h:1.08,w:.88,arm:'flex',x:'stache'},
+  {sk:'#f2c9a8',sh:'#d9a383',hair:'#c2562b',hat:'#f2c94c',pants:'#3b3a42',h:.93,w:1.05,arm:'wave',x:'freckles'},
+  {sk:'#b97a50',sh:'#8f5a37',hair:'#2b1d14',hat:'#c8202d',pants:'#3b3a42',h:1.03,w:.95,arm:'hip',x:'beard'},
+  {sk:'#f0c9a0',sh:'#d3a37a',hair:'#e9c46a',hat:'#f2c94c',pants:'#d6b465',h:.97,w:.92,arm:'flex',x:'shades'}
+];
+function fireman(x,gy,ps,dir,p,i){
+  const {sk,sh,hair,hat,pants}=p,ln=`fill="none" stroke="${sk}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"`;
+  const anim=(v,d)=>RM?'':`<animateTransform attributeName="transform" type="rotate" values="0 -5.3 -34.8;${v} -5.3 -34.8;0 -5.3 -34.8" dur="${d}s" begin="${(-i*.37).toFixed(2)}s" repeatCount="indefinite"/>`;
+  const backArm=p.arm==='hip'?`<path d="M-5.3 -34.6L-8.6 -29.4L-5.2 -25.6" ${ln}/>`:'';
+  const arm=p.arm==='wave'?`<g><path d="M-5.3 -34.8L-9.2 -39.6L-8.8 -45.2" ${ln}/><circle cx="-8.8" cy="-45.6" r="1.5" fill="${sk}"/>${anim(-22,1.1+i*.13)}</g>`
+    :p.arm==='flex'?`<g><path d="M-5.3 -34.8L-9.8 -33.4L-9.4 -39.4" ${ln}/><circle cx="-9.4" cy="-39.9" r="1.5" fill="${sk}"/>${anim(-7,1.5+i*.1)}</g>`:'';
+  const eyes=p.x==='shades'?`<path d="M-2.7 -42.9h2.2v1q-1.1 .7 -2.2 0ZM.5 -42.9h2.2v1q-1.1 .7 -2.2 0ZM-.5 -42.6h1" fill="#111" stroke="#111" stroke-width=".25"/>`
+    :`<circle cx="-1.25" cy="-42.3" r=".38" fill="#1a1820"/><path d="M.8 -42.3h.9" stroke="#1a1820" stroke-width=".38" stroke-linecap="round"/>`;
+  const extra=p.x==='beard'?`<path d="M-3.3 -42Q-3.2 -38 0 -37.8Q3.2 -38 3.3 -42Q2.2 -39.9 0 -40.1Q-2.2 -39.9 -3.3 -42Z" fill="${hair}"/>`
+    :p.x==='stache'?`<path d="M-1.9 -40.9Q0 -42 1.9 -40.9Q0 -40.3 -1.9 -40.9Z" fill="${hair}"/>`
+    :p.x==='freckles'?`<g fill="#b8673f" opacity=".7"><circle cx="-2" cy="-41.6" r=".22"/><circle cx="-1.5" cy="-41.1" r=".22"/><circle cx="1.6" cy="-41.2" r=".22"/><circle cx="2.1" cy="-41.7" r=".22"/></g>`:'';
+  return `<g transform="translate(${f1(x)} ${f1(gy)}) scale(${(ps*p.w*dir).toFixed(3)} ${(ps*p.h).toFixed(3)})">
 <ellipse cy=".4" rx="9" ry="1.4" fill="#05030d" opacity=".5"/>
 <path d="M-5.8 -6.2H-.8V-1Q-.8 0 -1.8 0H-6.6Q-7.4 0 -7.2 -1ZM.8 -6.2H5.8L7.2 -1Q7.4 0 6.6 0H1.8Q.8 0 .8 -1Z" fill="#1a1820"/>
-<path d="M-6.2 -24.5H6.2L5.9 -6H.7L0 -15L-.7 -6H-5.9Z" fill="#d6b465"/>
+<path d="M-6.2 -24.5H6.2L5.9 -6H.7L0 -15L-.7 -6H-5.9Z" fill="${pants}"/>
 <path d="M-6.1 -10.6H-.6M.6 -10.6H6" stroke="#e8f25a" stroke-width="1.6"/><path d="M-6.1 -10.6H-.6M.6 -10.6H6" stroke="#dfe3ea" stroke-width=".5"/>
-<rect x="-6.4" y="-25" width="12.8" height="1.6" rx=".5" fill="#9a7b35"/>
-<path d="M5.3 -34.6L8.6 -29.4L5.2 -25.6" fill="none" stroke="${sk}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-6.4" y="-25" width="12.8" height="1.6" rx=".5" fill="#1a1820" opacity=".45"/>
+<path d="M5.3 -34.6L8.6 -29.4L5.2 -25.6" ${ln}/>${backArm}
 <path d="M-4.6 -24.2L-5.5 -32.8Q-5.9 -36 -3.8 -36.8H3.8Q5.9 -36 5.5 -32.8L4.6 -24.2Z" fill="${sk}"/>
 <path d="M-3.4 -32.4Q-1.8 -31.2 -.3 -32.2M.3 -32.2Q1.8 -31.2 3.4 -32.4" fill="none" stroke="${sh}" stroke-width=".35" stroke-linecap="round"/><circle cy="-27.2" r=".35" fill="${sh}"/>
 <path d="M-3 -24.6L-3.5 -36.6M3 -24.6L3.5 -36.6" stroke="#c8202d" stroke-width="1.1"/>
-<g><path d="M-5.3 -34.8L-9.2 -39.6L-8.8 -45.2" fill="none" stroke="${sk}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-8.8" cy="-45.6" r="1.5" fill="${sk}"/>${wave}</g>
+${arm}
 <rect x="-1.3" y="-39.2" width="2.6" height="2.8" fill="${sk}"/>
 <circle cy="-42" r="3.6" fill="${sk}"/>
-<circle cx="-1.25" cy="-42.3" r=".38" fill="#1a1820"/><path d="M.8 -42.3h.9M-1.4 -40.6Q0 -39.4 1.4 -40.6" fill="none" stroke="#1a1820" stroke-width=".38" stroke-linecap="round"/>
-<circle cx="-2.3" cy="-41" r=".6" fill="#f08a8a" opacity=".6"/><circle cx="2.3" cy="-41" r=".6" fill="#f08a8a" opacity=".6"/>
-<ellipse cx=".6" cy="-44.6" rx="6" ry="1.1" fill="#a3161f"/>
-<path d="M-3.9 -44.6Q-3.8 -49 0 -49.2Q3.8 -49 3.9 -44.6Z" fill="url(#gRed)"/>
+<path d="M-3.7 -42.6Q-3.9 -45.6 0 -45.9Q3.9 -45.6 3.7 -42.6L3.1 -43.9Q0 -44.6 -3.1 -43.9Z" fill="${hair}"/>
+${eyes}<path d="M-1.4 -40.6Q0 -39.4 1.4 -40.6" fill="none" stroke="#1a1820" stroke-width=".38" stroke-linecap="round"/>
+<circle cx="-2.3" cy="-41" r=".6" fill="#f08a8a" opacity=".5"/><circle cx="2.3" cy="-41" r=".6" fill="#f08a8a" opacity=".5"/>${extra}
+<ellipse cx=".6" cy="-44.6" rx="6" ry="1.1" fill="${hat}"/><ellipse cx=".6" cy="-44.6" rx="6" ry="1.1" fill="#000" opacity=".25"/>
+<path d="M-3.9 -44.6Q-3.8 -49 0 -49.2Q3.8 -49 3.9 -44.6Z" fill="${hat}"/><path d="M-2.8 -45.4Q-2.6 -48.2 -.4 -48.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".35" stroke-linecap="round"/>
 <path d="M-1 -48.4H1L1.3 -45.6Q0 -45 -1.3 -45.6Z" fill="url(#gGold)"/>
 </g>`;
+}
+/* line the crew up from the middle of the road outward, skipping any spot that would touch the headline or another firefighter */
+function crew(g){
+  const {s,gy,W}=g,ps=s*.8,hr=hero.getBoundingClientRect(),hw=11*ps,step=2*hw+2*ps;
+  const hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+  const taken=[...copy.children].map(e=>{const q=e.getBoundingClientRect();return[q.left-hr.left-8,q.top-hr.top-8,q.right-hr.left+8,q.bottom-hr.top+8]});
+  const placed=[];
+  for(let k=0;k<17&&placed.length<CREW.length;k++){
+    const x=W/2+(k%2?1:-1)*Math.ceil(k/2)*step,p=CREW[placed.length],b=[x-hw,gy-54*ps,x+hw,gy];
+    if(x<hw||x>W-hw||taken.some(t=>hit(b,t)))continue;taken.push(b);placed.push([x,p]);
+  }
+  return placed.sort((u,v)=>u[0]-v[0]).map(([x,p],i)=>fireman(x,gy,ps,x>W/2+1?-1:1,p,i)).join('');
 }
 
 function drawFront(){
@@ -465,7 +493,7 @@ function drawFront(){
   const refl=(x,cls)=>`<rect class="${cls}" x="${f1(x-6*s)}" y="${f1(gy+2)}" width="${f1(12*s)}" height="${f1((H-gy)*.85)}" fill="url(#gRefR)"/>`;
   const word=(x,t)=>`<text x="${f1(x)}" y="${f1(gy-18.4*s)}" font-size="${f1(8.4*s)}" text-anchor="middle" font-family="'Alfa Slab One',Georgia,serif" fill="url(#gGoldT)" stroke="#3b0a10" stroke-width="${(.55*s).toFixed(2)}" paint-order="stroke">${t}</text>`;
   front.innerHTML=DEFS(g)+`<g mask="url(#mRain)" opacity=".55">${rb}</g>`+sky(3,.08,.2,'#3a2766',false)+mast+sky(9,.05,.15,'#1f1640',true)+road
-    +refl(g.rear+82*s,'lbA')+refl(W-g.rear-82*s,'lbB')+truck(g,1)+truck(g,-1)+word(g.rear+31*s,'NATE')+word(W-g.rear-31*s,'EMT')+fireman(g);
+    +refl(g.rear+82*s,'lbA')+refl(W-g.rear-82*s,'lbB')+truck(g,1)+truck(g,-1)+word(g.rear+31*s,'NATE')+word(W-g.rear-31*s,'EMT')+crew(g);
 }
 
 /* ---------- water arch + fireworks share one canvas ---------- */
