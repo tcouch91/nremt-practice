@@ -70,6 +70,10 @@ The page only calls `get_progress`. It never uploads, and never reads or writes 
 
 Note: Supabase pauses free projects after about a week with no activity. Regular studying keeps it awake; if it does pause, restore it from the dashboard.
 
+## Celebration Page
+
+[`passed/index.html`](./passed/index.html) (`youbetterpassnate.org/passed/`) celebrates Nate passing the NREMT: two ladder trucks spraying a water-salute arch under fireworks, a siren button (air horns and a wind-up siren synthesized in the browser), a station sign, a joke run report and a medal. It's one self-contained file and never reads or writes saved progress.
+
 ## Adding More Questions in the Future
 
 Questions are organized in [`data/`](./data/), one file per domain. Add a new question to the end of its domain file, using the next ID in that domain's sequence. Any new file must also be added as a `<script>` tag in `index.html`; `scripts/validate-bank.js` fails if a file in `data/` isn't loaded.

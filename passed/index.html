@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d2b">
+<meta name="description" content="Nate passed the NREMT. Nationally Registered EMT, class of 2026.">
+<meta property="og:title" content="You passed, Nate.">
+<meta property="og:description" content="Nationally Registered EMT, class of 2026. youbetterpassnate.org is officially out of date.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>You passed, Nate.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, proud firehouse send-off for a brand-new EMT
+   IDEA the department's ceremonial water salute, gold-leaf apparatus lettering, the station letter board, a run report
+   PICTURE dusk scene: two engines spray a water arch with a rainbow in the mist (the site's tab icon), fireworks overhead
+   COLOUR night violet ground, engine red #c8202d, gold leaf, paper; the six rainbow colours only in mist, fireworks, confetti
+   TYPE Alfa Slab One in gold leaf + Barlow / Barlow Condensed; Permanent Marker for the correction, Caveat for the pen
+   LAYOUT laptop: full-bleed scene, headline framed under the arch; phone: headline in the sky, arch and engines below */
+:root{color-scheme:dark;--night:#120d2b;--night2:#1a1342;--red:#c8202d;--red2:#9e1621;--gold:#f2c94c;--paper:#fbf8ef;--ink:#1d1a2b;--pen:#1f3d99;--marker:#ff4a3d;--muted:#cfc8ee;--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit}
+.gold{background:linear-gradient(180deg,#fff8d2 0%,#ffe27a 30%,#d4941a 52%,#f5cc52 68%,#fff3b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.nw{white-space:nowrap}
+
+/* hero scene */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:linear-gradient(180deg,#0a0720 0%,#1b1350 32%,#3d2370 54%,#93467a 74%,#ec8763 91%,#ffb469 100%);cursor:crosshair}
+.hero>svg,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:absolute;left:0;right:0;top:max(6svh,40px);z-index:3;text-align:center;padding-left:var(--gut);padding-right:var(--gutr);pointer-events:none}
+@media(min-width:700px) and (min-aspect-ratio:4/5){.hero-copy{top:27%}}
+.hero.stack .hero-copy{top:max(6svh,40px)}
+.hero-copy>*{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.title{filter:drop-shadow(0 2px 0 #4a0d14) drop-shadow(0 5px 0 #7d1320) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+h1{font:400 clamp(42px,6.2vw,96px)/1.03 'Alfa Slab One',Georgia,serif;letter-spacing:-.01em;margin:0;padding-top:.5em}
+.fix{position:relative;display:inline-block}
+.strike{position:absolute;left:-4%;top:40%;width:108%;height:.3em;overflow:visible}
+.strike path{fill:none;stroke:var(--marker);stroke-linecap:round;stroke-width:2.6;animation:draw .45s .5s ease-out both}
+.scrawl{position:absolute;left:50%;bottom:74%;transform:translateX(-50%) rotate(-6deg);font:400 .7em/1 'Permanent Marker',cursive;color:var(--marker);-webkit-text-fill-color:var(--marker);white-space:nowrap;letter-spacing:0;text-shadow:0 2px 0 rgba(40,0,10,.5);animation:write .55s 1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+.sub{font:600 clamp(17px,1.55vw,22px)/1.4 Barlow,sans-serif;margin:.8em auto 0;max-width:30em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;pointer-events:auto}
+.btn{font:700 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;border:0;border-radius:999px;padding:14px 26px;min-height:50px;cursor:pointer;color:#5a0b12;background:linear-gradient(180deg,#fff3b8,#f2c94c 55%,#d79d22);box-shadow:0 3px 0 #7d1320,0 8px 18px rgba(0,0,0,.35)}
+.btn:hover{background:linear-gradient(180deg,#fffbe0,#ffd75e 55%,#e5aa2c)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7d1320}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn:disabled{cursor:default;opacity:.9}
+.btn.ghost{background:rgba(18,13,43,.6);color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.btn.ghost:hover{background:rgba(40,28,90,.75)}
+.hint{font-size:14px;color:#efeaff;margin:12px auto 0;text-shadow:0 1px 2px #000}
+.lbA{animation:sA 1.1s steps(1) infinite}
+.lbB{animation:sB 1.1s steps(1) infinite}
+.alarm .lbA,.alarm .lbB{animation-duration:.42s}
+@keyframes sA{0%{opacity:1}50%{opacity:.18}}
+@keyframes sB{0%{opacity:.18}50%{opacity:1}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.blink{animation:sA 1.8s steps(1) infinite}
+
+/* bands */
+.band{padding-block:clamp(56px,8vw,112px);padding-left:var(--gut);padding-right:var(--gutr)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font:400 clamp(32px,3.7vw,50px)/1.05 'Alfa Slab One',Georgia,serif;letter-spacing:-.01em;margin:0 0 .45em}
+h3{margin:0}
+.lede{font-size:clamp(17px,1.4vw,19px);max-width:33em;margin:0}
+
+/* station sign */
+.station{background:var(--red)}
+.station .wrap{display:grid;gap:clamp(36px,5vw,72px);align-items:center}
+.sign{width:100%;max-width:640px;margin:0 auto}
+.cabinet{background:#17151d;border-radius:12px;padding:10px 12px 12px;box-shadow:0 6px 0 #5e0d15}
+.cap{text-align:center;padding:6px 8px 12px;font:400 clamp(15px,2vw,22px)/1.15 'Alfa Slab One',serif}
+.board{background:#f7f4ea;border-radius:4px;padding:8px clamp(8px,2vw,18px);container-type:inline-size;box-shadow:inset 0 0 0 3px #d9d3c3,inset 0 0 50px rgba(255,232,160,.6)}
+.row{display:flex;justify-content:center;gap:.06em;padding:.16em 0;border-bottom:4px solid #2a2730;font:700 clamp(14px,6.1cqw,44px)/1.12 'Barlow Condensed',sans-serif;color:#141218;text-transform:uppercase;white-space:nowrap;perspective:400px}
+.row:last-child{border-bottom:0}
+.t{display:inline-block;min-width:.56em;text-align:center;background:#fffdf6;border:1px solid #e0d9c8;border-radius:2px;padding:0 .04em}
+.t.sp{background:none;border-color:transparent;min-width:.3em}
+.go .t{animation:flap .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 28ms)}
+@keyframes flap{40%{transform:rotateX(-80deg)}}
+.posts{display:flex;justify-content:space-between;padding:0 20%}
+.posts i{display:block;width:16px;height:60px;background:linear-gradient(90deg,#45414f,#24222b)}
+.base{height:30px;margin:0 9%;border-radius:4px 4px 0 0;background:#7e2c20 repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.28) 9px 10px)}
+.tab{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 20px 18px;margin-top:24px;max-width:360px;box-shadow:0 4px 0 #7d1320;transform:rotate(-1.2deg)}
+.tab h3{font:700 20px/1.2 'Barlow Condensed',sans-serif;margin-bottom:6px}
+.tab dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0;align-items:baseline}
+.tab dt{color:#625b70;font-size:15px}
+.tab dd{margin:0;font:700 24px/1.15 Caveat,cursive;color:var(--pen)}
+
+/* ladder + domains */
+.climb{background:var(--night2)}
+.climb .wrap{display:grid;gap:clamp(40px,5vw,72px)}
+.ladder{list-style:none;margin:28px 0 0;padding:0}
+.rung{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;min-height:64px}
+.seg{position:relative;align-self:stretch;border-left:6px solid #c3c9d6;border-right:6px solid #c3c9d6}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3.5px;background:#c3c9d6;border-radius:2px}
+.rung .lbl{padding:8px 0 8px 18px}
+.rung b{display:block;font:700 21px/1.15 'Barlow Condensed',sans-serif}
+.rung small{color:var(--muted);font-size:14px}
+.ok{color:var(--gold);margin-right:6px}
+.rung.top{min-height:96px}
+.rung.top .seg{border-color:var(--gold)}
+.rung.top .seg::after{height:11px;margin-top:-5.5px;background:linear-gradient(90deg,#fff3b0,#f2c94c,#d4941a);box-shadow:0 0 22px rgba(255,214,90,.75)}
+.rung.top b{font:400 clamp(25px,2.6vw,33px)/1.05 'Alfa Slab One',serif}
+.rung.top small{color:#fff}
+.doms{display:grid;gap:12px;margin-top:28px}
+.dom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:var(--paper);color:var(--ink);border-radius:8px;padding:14px 18px 16px}
+.dom h3{font:700 clamp(18px,1.6vw,21px)/1.15 'Barlow Condensed',sans-serif}
+.bar{height:8px;border-radius:4px;background:#e6e0d0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.dom .n{font-size:14px;color:#5a536a}
+.stamp{grid-column:2;grid-row:1/4;font:700 clamp(17px,1.7vw,22px)/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cc1f2d;border:3px solid currentColor;border-radius:6px;padding:7px 10px 5px;transform:rotate(-8deg);opacity:.9}
+.go .stamp{animation:slam .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * 140ms)}
+@keyframes slam{40%{transform:rotate(-8deg) scale(1.45)}}
+
+/* run report */
+.report{background:var(--night)}
+.report .wrap{display:grid;gap:clamp(36px,5vw,64px);align-items:start}
+.lap{margin-top:28px;background:var(--night2);border-radius:14px;padding:20px 22px 22px;box-shadow:inset 0 0 0 1px rgba(242,201,76,.4)}
+.lap h3{font:700 16px/1.2 'Barlow Condensed',sans-serif;color:var(--gold);margin-bottom:8px}
+.lap p{font:600 clamp(19px,1.7vw,23px)/1.35 Barlow,sans-serif;margin:0 0 18px;min-height:4.1em}
+.lap p.in{animation:rise .4s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.clip{position:relative;background:#a8743f;border-radius:18px;padding:44px clamp(10px,2vw,18px) 18px;box-shadow:0 8px 0 #5c3b1c;margin-top:14px}
+.clip::before{content:"";position:absolute;left:50%;top:-14px;width:150px;height:50px;margin-left:-75px;border-radius:10px 10px 16px 16px;background:linear-gradient(180deg,#f3f5f8,#a9b0bb 62%,#e2e5ea);box-shadow:0 3px 0 #6f757f}
+.sheet{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px clamp(14px,2.4vw,26px) 20px}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sheet header b{font:700 22px/1.1 'Barlow Condensed',sans-serif}
+.sheet header span{font-size:14px;color:#5a536a}
+.f{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;padding:7px 0;border-bottom:1px solid #dcd5c3;align-items:baseline}
+.k{font:600 15px/1.3 'Barlow Condensed',sans-serif;color:#5a536a}
+.k b{color:var(--red);font-size:19px;margin-right:4px}
+.v{font:700 clamp(21px,2vw,25px)/1.15 Caveat,cursive;color:var(--pen)}
+.vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 0;border-bottom:1px solid #dcd5c3}
+.vitals div{background:#f0eadb;border-radius:6px;padding:6px 9px}
+.vitals .v{display:block;font-size:22px}
+.circ{position:relative;display:inline-block;padding:0 .35em}
+.circ svg{position:absolute;left:-.1em;top:-.3em;width:calc(100% + .2em);height:calc(100% + .55em);overflow:visible}
+.sig{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-top:12px;flex-wrap:wrap}
+.sig .v{font-size:36px;border-bottom:1px solid var(--ink);padding:0 28px 2px 4px}
+
+/* note + medal */
+.note{background:var(--red)}
+.note .wrap{display:grid;gap:clamp(36px,5vw,72px);align-items:center}
+.letter p{font-size:clamp(18px,1.5vw,20px);max-width:34em;margin:0 0 1em}
+.letter .hi{font:400 clamp(40px,4.4vw,60px)/1 'Alfa Slab One',serif;margin:0 0 .4em}
+.letter .signed{font:400 clamp(28px,2.8vw,36px)/1 'Permanent Marker',cursive;color:#ffe27a;margin:.2em 0 0}
+.medal{width:100%;max-width:340px;margin:0 auto}
+.medal svg{display:block;width:100%;height:auto;overflow:visible}
+.swing{transform-box:view-box;transform-origin:50% 0;animation:swing 6s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2deg)}}
+
+/* finale */
+.finale{background:linear-gradient(180deg,var(--night),#07051a);text-align:center}
+.finale .lede{margin:0 auto 26px;color:var(--muted)}
+.foot{margin-top:56px;font-size:14px;color:#a49cc8}
+.foot a{color:var(--gold)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media(min-width:860px){.station .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(min-width:900px){.climb .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.report .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.report .side{position:sticky;top:32px}.note .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+@media(max-width:560px){.vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:1fr}.rung{grid-template-columns:64px minmax(0,1fr)}.dom{padding:12px 14px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.hero{cursor:default}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section class="hero" id="hero">
+  <svg id="back" aria-hidden="true"></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <svg id="front" role="img" aria-label="Two ladder trucks spray a water arch with a rainbow in the mist while fireworks burst over the city at dusk"></svg>
+  <div class="hero-copy">
+    <div class="title">
+      <h1 aria-label="You passed, Nate."><span class="gold">You </span><span class="nw"><span class="fix"><span class="gold">better pass</span><svg class="strike" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M3 6.5C50 3 100 8.5 140 5S210 4.2 237 6"/><path pathLength="1" stroke-dasharray="1" style="animation-delay:.75s" d="M232 3.8C180 6.4 120 2.6 70 5.6S20 6.6 6 4.6"/></svg><span class="scrawl">passed</span></span><span class="gold">,</span></span><br><span class="gold">Nate.</span></h1>
+    </div>
+    <p class="sub">Nationally Registered EMT, class of 2026. youbetterpassnate.org is officially out of date.</p>
+    <div class="actions">
+      <button class="btn" id="siren" type="button">Sound the sirens</button>
+      <button class="btn ghost" id="launch" type="button">Launch fireworks</button>
+    </div>
+    <p class="hint">Tap anywhere in the sky to fire your own.</p>
+  </div>
+</section>
+
+<section class="band station">
+  <div class="wrap">
+    <div class="sign" role="img" aria-label="Station sign: Congrats Nate. NREMT: passed. You owe us ice cream.">
+      <div class="cabinet">
+        <div class="cap gold">Youbetterpassnate Fire &amp; EMS</div>
+        <div class="board" id="board">
+          <div class="row">Congrats Nate</div>
+          <div class="row">NREMT: passed</div>
+          <div class="row">You owe us ice cream</div>
+        </div>
+      </div>
+      <div class="posts"><i></i><i></i></div>
+      <div class="base"></div>
+    </div>
+    <div>
+      <h2 class="gold">Station rules apply.</h2>
+      <p class="lede">Pass a big test, make the paper, catch your first working fire: at plenty of firehouses that means one thing. You're buying the crew ice cream. The board has spoken.</p>
+      <div class="tab">
+        <h3>Open tab</h3>
+        <dl><dt>Owed to</dt><dd>The whole crew</dd><dt>Flavor</dt><dd>Crew's choice</dd><dt>Due</dt><dd>Next shift</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band climb">
+  <div class="wrap">
+    <div>
+      <h2>One more rung.</h2>
+      <p class="lede">The practice app's ranks topped out at Registry Ready. The real exam had one more, and it outranks the whole ladder.</p>
+      <ol class="ladder" reversed>
+        <li class="rung top"><span class="seg"></span><span class="lbl"><b class="gold">Nationally Registered EMT</b><small>Earned at the testing center, not in the app</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>NREMT Registry Ready</b><small>320 questions mastered</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>Field Preceptor</b><small>220 mastered</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>Lead EMT Tech</b><small>120 mastered</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>BLS Crew Member</b><small>50 mastered</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>First Responder</b><small>15 mastered</small></span></li>
+        <li class="rung"><span class="seg"></span><span class="lbl"><b>EMT Candidate</b><small>Where everybody starts</small></span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Five domains. One pass.</h2>
+      <p class="lede">Four hundred practice questions in the bank, covering every part of the EMT exam.</p>
+      <div class="doms" id="doms">
+        <article class="dom" style="--i:0"><h3>Airway, Respiration &amp; Ventilation</h3><div class="bar"><i style="width:71%"></i></div><span class="n">80 practice questions</span><span class="stamp">Cleared</span></article>
+        <article class="dom" style="--i:1"><h3>Cardiology &amp; Resuscitation</h3><div class="bar"><i style="width:79%"></i></div><span class="n">88 practice questions</span><span class="stamp">Cleared</span></article>
+        <article class="dom" style="--i:2"><h3>Trauma</h3><div class="bar"><i style="width:64%"></i></div><span class="n">72 practice questions</span><span class="stamp">Cleared</span></article>
+        <article class="dom" style="--i:3"><h3>Medical &amp; OB/GYN</h3><div class="bar"><i style="width:100%"></i></div><span class="n">112 practice questions</span><span class="stamp">Cleared</span></article>
+        <article class="dom" style="--i:4"><h3>EMS Operations</h3><div class="bar"><i style="width:43%"></i></div><span class="n">48 practice questions</span><span class="stamp">Cleared</span></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band report">
+  <div class="wrap">
+    <div class="side">
+      <h2>Run report, filed.</h2>
+      <p class="lede">Patient walked into the testing center. Walked out Nationally Registered. Documentation attached.</p>
+      <div class="lap">
+        <h3>The pep talks are retired. Victory laps only.</h3>
+        <p id="lapText">Every question that felt brutal meant the test was climbing. You climbed with it.</p>
+        <button class="btn" id="lapBtn" type="button">New victory lap ↻</button>
+      </div>
+    </div>
+    <div class="clip">
+      <div class="sheet">
+        <header><b>Patient care report</b><span>Unit YBPN-1 · Priority: celebrate</span></header>
+        <div class="f"><span class="k">Patient</span><span class="v">Nate</span></div>
+        <div class="f"><span class="k">Incident</span><span class="v">NREMT cognitive exam. Result: <span class="circ">PASS<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C30 2 4 10 4 26S34 48 58 46 97 36 96 22 70 2 40 6" fill="none" stroke="#d0202e" stroke-width="3.2" stroke-linecap="round"/></svg></span></span></div>
+        <div class="f"><span class="k">Chief complaint</span><span class="v">Can't stop grinning</span></div>
+        <div class="f"><span class="k"><b>S</b>Signs &amp; symptoms</span><span class="v">Fist pumps, ear-to-ear grin, urge to tell everyone</span></div>
+        <div class="f"><span class="k"><b>A</b>Allergies</span><span class="v">Failing. Severe.</span></div>
+        <div class="f"><span class="k"><b>M</b>Medications</span><span class="v">Coffee, PRN</span></div>
+        <div class="f"><span class="k"><b>P</b>Past history</span><span class="v">400-question adaptive practice bank</span></div>
+        <div class="f"><span class="k"><b>L</b>Last oral intake</span><span class="v">Pre-exam coffee. Breakfast unconfirmed.</span></div>
+        <div class="f"><span class="k"><b>E</b>Events</span><span class="v">Sat the exam. Passed it.</span></div>
+        <div class="vitals">
+          <div><span class="k">Pulse</span><span class="v">Racing, happy</span></div>
+          <div><span class="k">BP</span><span class="v">Steady under pressure</span></div>
+          <div><span class="k">SpO₂</span><span class="v">100%</span></div>
+          <div><span class="k">GCS</span><span class="v">15</span></div>
+        </div>
+        <div class="f"><span class="k">Field impression</span><span class="v">Acute onset Nationally Registered EMT</span></div>
+        <div class="f"><span class="k">Treatment</span><span class="v">Confetti, administered liberally. Air horns ×3.</span></div>
+        <div class="f"><span class="k">Disposition</span><span class="v">Released to celebrate. Prognosis: excellent.</span></div>
+        <div class="sig"><span class="k">Signed</span><span class="v">Coach</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band note">
+  <div class="wrap">
+    <div class="letter">
+      <p class="hi gold">Nate,</p>
+      <p>I put up a website called youbetterpassnate.org. Half pep talk, half threat. You turned it into a prophecy.</p>
+      <p>Four hundred practice questions. Every guess you flagged, every miss that sat on the review list until you got it right. You put in the reps, and they showed up exactly when they counted.</p>
+      <p>Next time the tones drop, they're paging an EMT.</p>
+      <p>Proud of you. Now go buy the crew their ice cream.</p>
+      <p class="signed">Coach</p>
+    </div>
+    <div class="medal">
+      <svg viewBox="0 0 300 420" role="img" aria-label="A gold medal on a rainbow ribbon, engraved Nate, Nationally Registered EMT, class of 2026">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5c0"/><stop offset=".38" stop-color="#f2c94c"/><stop offset=".62" stop-color="#b8780f"/><stop offset="1" stop-color="#f6d469"/></linearGradient>
+          <linearGradient id="mg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".5" stop-color="#d9a12a"/><stop offset="1" stop-color="#8f5a08"/></linearGradient>
+          <linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+          <path id="ring" d="M150 292m-80 0a80 80 0 1 1 160 0a80 80 0 1 1 -160 0"/>
+        </defs>
+        <g class="swing">
+          <polygon points="242,0 230,0 166,185 174,185" fill="#e40303"/><polygon points="230,0 218,0 158,185 166,185" fill="#ff8c00"/><polygon points="218,0 206,0 150,185 158,185" fill="#ffd600"/><polygon points="206,0 194,0 142,185 150,185" fill="#00a03a"/><polygon points="194,0 182,0 134,185 142,185" fill="#1e5bd8"/><polygon points="182,0 170,0 126,185 134,185" fill="#8e2fb5"/>
+          <polygon points="170,0 242,0 174,185 126,185" fill="url(#rs)"/>
+          <polygon points="58,0 70,0 134,185 126,185" fill="#e40303"/><polygon points="70,0 82,0 142,185 134,185" fill="#ff8c00"/><polygon points="82,0 94,0 150,185 142,185" fill="#ffd600"/><polygon points="94,0 106,0 158,185 150,185" fill="#00a03a"/><polygon points="106,0 118,0 166,185 158,185" fill="#1e5bd8"/><polygon points="118,0 130,0 174,185 166,185" fill="#8e2fb5"/>
+          <polygon points="58,0 130,0 174,185 126,185" fill="url(#rs)"/>
+          <rect x="116" y="176" width="68" height="20" rx="6" fill="url(#mg)" stroke="#8f5a08" stroke-width="1.5"/>
+          <circle cx="150" cy="198" r="10" fill="none" stroke="#d9a12a" stroke-width="5"/>
+          <circle cx="150" cy="292" r="104" fill="url(#mg2)"/>
+          <circle cx="150" cy="292" r="97" fill="url(#mg)"/>
+          <circle cx="150" cy="292" r="68" fill="url(#mg2)"/>
+          <circle cx="150" cy="292" r="64" fill="url(#mg)"/>
+          <text font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="#6e4507"><textPath href="#ring" textLength="492" lengthAdjust="spacing">NATIONALLY REGISTERED EMT ★ CLASS OF 2026 ★</textPath></text>
+          <path transform="translate(150 256) scale(16)" d="M0 0L-.42 -1L0 -.72L.42 -1ZM0 0L1 -.42L.72 0L1 .42ZM0 0L.42 1L0 .72L-.42 1ZM0 0L-1 .42L-.72 0L-1 -.42Z" fill="#7a4a0a"/>
+          <text x="150" y="317" text-anchor="middle" font-family="'Alfa Slab One',Georgia,serif" font-size="42" fill="#fff6cc" opacity=".6">NATE</text>
+          <text x="150" y="319" text-anchor="middle" font-family="'Alfa Slab One',Georgia,serif" font-size="42" fill="#6e4507">NATE</text>
+          <text x="150" y="342" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="15" letter-spacing="5" fill="#6e4507">PASSED</text>
+          <ellipse cx="110" cy="238" rx="46" ry="15" transform="rotate(-38 110 238)" fill="#fff" opacity=".28"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band finale">
+  <div class="wrap">
+    <h2 class="gold">One more round?</h2>
+    <p class="lede">Horns, sirens, fireworks, confetti. Hit it as many times as you like. You earned every one.</p>
+    <button class="btn" id="again" type="button">Light it all up</button>
+    <p class="foot">Made for Nate, who passed. <a href="../">youbetterpassnate.org</a>, mission accomplished.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#e40303','#ff8c00','#ffd600','#00a03a','#1e5bd8','#8e2fb5'];
+const hero=$('#hero'),back=$('#back'),front=$('#front'),cv=$('#fx'),ctx=cv.getContext('2d'),copy=$('.hero-copy');
+const R=(a,b)=>a+Math.random()*(b-a);
+const srand=n=>()=>(n=n*16807%2147483647)/2147483647;
+const f1=v=>v.toFixed(1);
+let G=null;
+
+/* ---------- scene geometry: engines at the edges, ladders raised, one water arch between the nozzles ---------- */
+function measure(){
+  const W=hero.clientWidth,H=hero.clientHeight,hr=hero.getBoundingClientRect();
+  let l=1e9,r=-1e9,t=1e9,b=-1e9;
+  for(const e of copy.children){const q=e.getBoundingClientRect();l=Math.min(l,q.left);r=Math.max(r,q.right);t=Math.min(t,q.top);b=Math.max(b,q.bottom)}
+  return {W,H,c:{l:l-hr.left,r:r-hr.left,t:t-hr.top,b:b-hr.top}};
+}
+function geo(m,arch){
+  const {W,H,c}=m,road=Math.max(36,Math.min(70,H*.075)),gy=H-road;
+  const len=Math.max(170,Math.min(W*.3,H*.46,440)),s=len/100;
+  const rear=W<640?-len*.12:Math.max(10,W*.02),cx=W/2;
+  const phi=(W<640?66:74)*Math.PI/180,px=rear+15*s,py=gy-37*s;
+  let yA,tipY,L;
+  if(arch){yA=Math.max(H*.045,18);tipY=Math.max(c.t+10,H*.27);L=Math.min((py-tipY)/Math.sin(phi),(c.l-16-px)/Math.cos(phi))}
+  else{yA=Math.min(c.b+26,py-90);tipY=yA+(py-yA)*.42;L=(py-tipY)/Math.sin(phi)}
+  L=Math.max(L,30*s);
+  const tx=px+L*Math.cos(phi),ty=py-L*Math.sin(phi);
+  const th=Math.atan(-2*((ty-yA)/((tx-cx)**2))*(tx-cx));
+  const nx=tx+7*s*Math.cos(th),ny=ty-7*s*Math.sin(th),k=(ny-yA)/((nx-cx)**2);
+  const ok=!arch||(tx<c.l-10&&yA+k*(c.l-10-cx)**2<c.t-6);
+  return {W,H,c,arch,road,gy,len,s,rear,cx,phi,px,py,L,tx,ty,th,nx,ny,yA,k,ok,sc:Math.min(1.15,Math.max(.55,W/1400))};
+}
+
+const DEFS=g=>`<defs>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4a4f"/><stop offset=".45" stop-color="#d0202e"/><stop offset="1" stop-color="#8f1420"/></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".5" stop-color="#9aa1ad"/><stop offset="1" stop-color="#e6e9ee"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b7a6"/><stop offset=".55" stop-color="#6c5fa8"/><stop offset="1" stop-color="#2b2a5c"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e0a91c"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+<linearGradient id="gGoldT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d2"/><stop offset=".45" stop-color="#f2c94c"/><stop offset=".56" stop-color="#c98a14"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient>
+<linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1538"/><stop offset="1" stop-color="#0a0716"/></linearGradient>
+<linearGradient id="gRefR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3045" stop-opacity=".5"/><stop offset="1" stop-color="#ff3045" stop-opacity="0"/></linearGradient>
+<radialGradient id="gGlowR"><stop offset="0" stop-color="#ff3045" stop-opacity=".85"/><stop offset="1" stop-color="#ff3045" stop-opacity="0"/></radialGradient>
+<linearGradient id="gFade" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(g.yA)}" x2="0" y2="${f1(g.ny+40*g.sc)}"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mRain" maskUnits="userSpaceOnUse" x="0" y="0" width="${g.W}" height="${g.H}"><rect width="${g.W}" height="${g.H}" fill="url(#gFade)"/></mask>
+<pattern id="pRoll" width="4" height="1.3" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#c51d2b"/><rect width="4" height=".26" fill="#a8121f"/></pattern>
+<pattern id="pChev" width="2.6" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(-40)"><rect width="2.6" height="2" fill="#ffd21f"/><rect y="2" width="2.6" height="2" fill="#e01e2e"/></pattern>
+<g id="wheel"><circle r="6.6" fill="#16131d"/><circle r="4" fill="url(#gChrome)"/><circle r="1.4" fill="#3a3843"/></g>
+<path id="mx" d="M0 0L-.42 -1L0 -.72L.42 -1ZM0 0L1 -.42L.72 0L1 .42ZM0 0L.42 1L0 .72L-.42 1ZM0 0L-1 .42L-.72 0L-1 -.42Z"/>
+</defs>`;
+
+/* one ladder truck in local units: rear x=0, front x=100, ground y=0; dir -1 mirrors it */
+function truck(g,dir){
+  const {s,gy,W,phi,L,th}=g,x=dir>0?g.rear:W-g.rear,Ll=L/s,a=Ll*.56,b=Ll*.44;
+  let rg='';
+  for(let i=2;i<a;i+=2.6)rg+=`M${f1(i)} -1.8V1.8`;
+  for(let i=b+1.3;i<Ll;i+=2.6)rg+=`M${f1(i)} -1.25V1.25`;
+  const tlx=15+Ll*Math.cos(phi),tly=-37-Ll*Math.sin(phi);
+  return `<g transform="translate(${f1(x)} ${f1(gy)}) scale(${(s*dir).toFixed(3)} ${s.toFixed(3)})">
+<ellipse cx="50" cy=".6" rx="54" ry="2.6" fill="#05030d" opacity=".55"/>
+<g fill="#2a2833"><rect x="6.8" y="-8.5" width="2.4" height="8"/><rect x="62.8" y="-8.5" width="2.4" height="8"/></g>
+<g fill="url(#gChrome)"><rect x="4.6" y="-1" width="6.8" height="1"/><rect x="60.6" y="-1" width="6.8" height="1"/></g>
+<rect x="1" y="-31" width="68" height="23" rx="1.6" fill="url(#gRed)"/>
+<rect x="1" y="-31" width="2.6" height="23" fill="url(#pChev)"/>
+<g fill="url(#pRoll)" stroke="#8f1420" stroke-width=".4"><rect x="4.6" y="-29" width="10.6" height="19.6" rx=".6"/><rect x="16.6" y="-29" width="28.4" height="11.6" rx=".6"/><rect x="46.4" y="-29" width="14" height="19.6" rx=".6"/></g>
+<rect x="61.6" y="-30" width="6.8" height="21" rx=".5" fill="url(#gChrome)"/>
+<g fill="#f8f6ee" stroke="#333" stroke-width=".3"><circle cx="63.6" cy="-26.4" r="1.15"/><circle cx="66.5" cy="-26.4" r="1.15"/></g>
+<g fill="#33313a"><rect x="62.6" y="-21" width="4.8" height="1"/><rect x="62.6" y="-18" width="4.8" height="1"/></g>
+<path d="M69 -8V-36H89L97.6 -28.4Q100 -26 100 -22V-8Z" fill="url(#gRed)"/>
+<rect x="71.5" y="-34" width="12" height="9.5" rx=".8" fill="url(#gGlass)"/>
+<path d="M85.6 -34H88.7L95.9 -26.9V-24.5H85.6Z" fill="url(#gGlass)"/>
+<path d="M70.6 -35V-9M84.8 -35V-9" stroke="#8f1420" stroke-width=".45"/>
+<g fill="#e9ecf1"><rect x="80.5" y="-22.6" width="2.4" height=".9" rx=".4"/><rect x="94" y="-22.6" width="2.4" height=".9" rx=".4"/></g>
+<use href="#mx" transform="translate(91 -18) scale(2.4)" fill="url(#gGold)"/>
+<rect x="1" y="-14.4" width="98.8" height="1.3" fill="url(#gGold)"/>
+<rect x="1" y="-12.5" width="98.8" height=".8" fill="#f2efe6" opacity=".9"/>
+<path d="M15.4 -8A8.6 8.6 0 0 1 32.6 -8ZM28.9 -8A8.6 8.6 0 0 1 46.1 -8ZM75.4 -8A8.6 8.6 0 0 1 92.6 -8Z" fill="#1c0a10"/>
+<use href="#wheel" x="24" y="-6.6"/><use href="#wheel" x="37.5" y="-6.6"/><use href="#wheel" x="84" y="-6.6"/>
+<rect x="98.5" y="-24" width="1.3" height="5.5" fill="#d9dbe1"/>
+<rect x="98.6" y="-17.6" width="1.7" height="2.8" rx=".5" fill="#fff6d0"/>
+<rect x="98.4" y="-12.4" width="3.6" height="4.3" rx=".6" fill="url(#gChrome)"/>
+<rect x="86" y="-9.4" width="9" height="1.4" fill="url(#gChrome)"/>
+<rect x="96.6" y="-31" width="2.2" height="4.6" rx=".4" fill="#24222b"/>
+<rect x="72" y="-38.7" width="20" height="2.8" rx="1.2" fill="#24222b"/>
+<circle class="lbA" cx="76.5" cy="-37.3" r="9" fill="url(#gGlowR)"/><circle class="lbB" cx="88" cy="-37.3" r="9" fill="url(#gGlowR)"/>
+<rect class="lbA" x="72.7" y="-38.3" width="8" height="2" rx=".8" fill="#ff2a3d"/><rect class="lbB" x="81.2" y="-38.3" width="2.6" height="2" rx=".8" fill="#fff"/><rect class="lbB" x="84.3" y="-38.3" width="7" height="2" rx=".8" fill="#ff2a3d"/>
+<rect x="7" y="-35.5" width="17" height="4.6" rx="1" fill="#2a2833"/><rect x="9" y="-37.6" width="12" height="2.7" rx="1" fill="url(#gChrome)"/>
+<g transform="translate(15 -37) rotate(${(-phi*180/Math.PI).toFixed(2)})"><path d="${rg}" stroke="#cfd5df" stroke-width=".42"/><path d="M0 -1.8H${f1(a)}M0 1.8H${f1(a)}" stroke="#eef1f6" stroke-width=".8"/><path d="M${f1(b)} -1.25H${f1(Ll)}M${f1(b)} 1.25H${f1(Ll)}" stroke="#fff" stroke-width=".62"/></g>
+<g transform="translate(${tlx.toFixed(2)} ${tly.toFixed(2)}) rotate(${(-th*180/Math.PI).toFixed(2)})"><path d="M0 -1.1L7 -.62V.62L0 1.1Z" fill="url(#gChrome)"/><circle r="1.7" fill="#c9ced8"/></g>
+</g>`;
+}
+
+function drawBack(){
+  const {W,H}=G,r=srand(42);let s='';
+  const n=Math.round(W*H/9000);
+  for(let i=0;i<n;i++){const x=r()*W,y=r()*r()*H*.75,rad=.4+r()*1.2,o=.35+r()*.65,tw=r()<.25;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}"${tw?` class="tw" style="animation-delay:${(-r()*3).toFixed(2)}s"`:''}/>`}
+  const mr=Math.max(13,Math.min(28,H*.032)),mx=W*.86,my=H*.11,c=G.c,pad=mr*3;
+  const moonOk=mx+pad<c.l||mx-pad>c.r||my+pad<c.t||my-pad>c.b;
+  back.innerHTML=`<defs><radialGradient id="gMoon"><stop offset="0" stop-color="#fff3d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient><mask id="mMoon"><circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr)}" fill="#fff"/><circle cx="${f1(mx+mr*.42)}" cy="${f1(my-mr*.22)}" r="${f1(mr*.92)}" fill="#000"/></mask></defs>${s}`+(moonOk?`<circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr*3.2)}" fill="url(#gMoon)"/><circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(mr)}" fill="#fff4d8" mask="url(#mMoon)"/>`:'');
+}
+
+function drawFront(){
+  const g=G,{W,H,gy,s,cx,yA,nx,ny,sc}=g;
+  const gap=16*sc,bw=Math.max(4,7.5*sc);let rb='';
+  PAL.forEach((c,i)=>{const d=gap+i*bw;rb+=`<path d="M${f1(nx)} ${f1(ny+d)}Q${f1(cx)} ${f1(2*yA+d-ny)} ${f1(W-nx)} ${f1(ny+d)}" stroke="${c}" stroke-width="${f1(bw+.6)}" fill="none"/>`});
+  const sky=(seed,hmin,hmax,col,win)=>{const q=srand(seed);let x=-20,o='';while(x<W+20){const w=24+q()*58,h=H*(hmin+q()*(hmax-hmin));o+=`<rect x="${f1(x)}" y="${f1(gy-h)}" width="${f1(w+1)}" height="${f1(h+2)}" fill="${col}"/>`;if(win)for(let wy=gy-h+8;wy<gy-10;wy+=11)for(let wx=x+6;wx<x+w-6;wx+=9)if(q()<.16)o+=`<rect x="${f1(wx)}" y="${f1(wy)}" width="3" height="4" fill="#ffd27a" opacity="${(.45+q()*.5).toFixed(2)}"/>`;x+=w+q()*6}return o};
+  const mx=W*.62,mh=H*.25;
+  const mast=`<path d="M${f1(mx-7)} ${f1(gy)}L${f1(mx)} ${f1(gy-mh)}L${f1(mx+7)} ${f1(gy)}M${f1(mx-4.6)} ${f1(gy-mh*.35)}H${f1(mx+4.6)}M${f1(mx-2.4)} ${f1(gy-mh*.68)}H${f1(mx+2.4)}" fill="none" stroke="#2a1f52" stroke-width="2"/><circle class="blink" cx="${f1(mx)}" cy="${f1(gy-mh)}" r="2.6" fill="#ff3045"/>`;
+  const road=`<rect x="0" y="${f1(gy)}" width="${W}" height="${f1(H-gy)}" fill="url(#gRoad)"/><rect x="0" y="${f1(gy)}" width="${W}" height="2" fill="#4b3c7c"/>`;
+  const refl=(x,cls)=>`<rect class="${cls}" x="${f1(x-6*s)}" y="${f1(gy+2)}" width="${f1(12*s)}" height="${f1((H-gy)*.85)}" fill="url(#gRefR)"/>`;
+  const word=(x,t)=>`<text x="${f1(x)}" y="${f1(gy-18.4*s)}" font-size="${f1(8.4*s)}" text-anchor="middle" font-family="'Alfa Slab One',Georgia,serif" fill="url(#gGoldT)" stroke="#3b0a10" stroke-width="${(.55*s).toFixed(2)}" paint-order="stroke">${t}</text>`;
+  front.innerHTML=DEFS(g)+`<g mask="url(#mRain)" opacity=".55">${rb}</g>`+sky(3,.08,.2,'#3a2766',false)+mast+sky(9,.05,.15,'#1f1640',true)+road
+    +refl(g.rear+82*s,'lbA')+refl(W-g.rear-82*s,'lbB')+truck(g,1)+truck(g,-1)+word(g.rear+31*s,'NATE')+word(W-g.rear-31*s,'EMT');
+}
+
+/* ---------- water arch + fireworks share one canvas ---------- */
+const GW=.3;
+let drops=[],sparks=[],rockets=[],flashes=[],running=false,visible=true,nextAuto=0,barrageUntil=0,last=0;
+
+function layout(){
+  hero.classList.remove('stack');
+  let m=measure(),g;
+  if(m.c.t>m.H*.2){g=geo(m,true);if(!g.ok){hero.classList.add('stack');m=measure();g=geo(m,false)}}
+  else g=geo(m,false);
+  G=g;drops=[];drawBack();drawFront();
+  const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(G.W*d);cv.height=Math.round(G.H*d);ctx.setTransform(d,0,0,d,0,0);
+  if(!running){ctx.clearRect(0,0,G.W,G.H);paintWater(0,false)}
+  if(visible)start();
+}
+function emit(now,dt){
+  const {nx,cx,k,W}=G,vx=Math.sqrt(GW/(2*k)),n=Math.round(R(2,4)*dt);
+  for(const dir of [1,-1]){const x0=dir>0?nx:W-nx,v=vx*dir,vy=2*k*(x0-cx)*v;
+    for(let i=0;i<n;i++){const sp=Math.random()<.12?.07:.022;drops.push({x0,vx:v*(1+R(-sp,sp)),vy:vy*(1+R(-sp,sp)),t0:now,r:R(1,2.4)})}}
+  if(drops.length>1600)drops.splice(0,drops.length-1600);
+}
+function paintWater(now,live){
+  const {nx,ny,cx,k,yA,gy,W,sc}=G,xl=Math.sqrt((gy-yA)/k);
+  ctx.globalCompositeOperation='source-over';ctx.lineCap='round';
+  for(const dir of [1,-1]){
+    const x0=dir>0?nx:W-nx,x1=cx+dir*xl;
+    ctx.beginPath();
+    for(let j=0;j<=56;j++){const x=x0+(x1-x0)*j/56,y=yA+k*(x-cx)**2;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    for(const [w,a] of [[11,.07],[5.5,.15],[2,.5]]){ctx.lineWidth=w*sc;ctx.strokeStyle=`rgba(214,236,255,${a})`;ctx.stroke()}
+    if(live){ctx.setLineDash([16*sc,24*sc]);ctx.lineDashOffset=-now*.16;ctx.lineWidth=1.8*sc;ctx.strokeStyle='rgba(255,255,255,.6)';ctx.stroke();ctx.setLineDash([])}
+  }
+  if(!live)return;
+  ctx.fillStyle='rgba(226,242,255,.75)';
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i],t=(now-d.t0)/16.67,x=d.x0+d.vx*t,y=ny+d.vy*t+.5*GW*t*t;
+    if(y>gy+4||x<-30||x>W+30){drops[i]=drops[drops.length-1];drops.pop();continue}
+    ctx.fillRect(x,y,d.r,d.r)}
+}
+function pickTarget(){
+  const {W,H,c,ny,py,arch}=G,yMax=arch?Math.max(H*.2,Math.min(py-80,H*.62)):py-60;
+  for(let i=0;i<16;i++){const x=R(W*.06,W*.94),y=R(H*.06,yMax);if(x<c.l-30||x>c.r+30||y<c.t-30||y>c.b+30)return[x,y]}
+  return[R(W*.1,W*.9),H*.08];
+}
+function launchTo(tx,ty){
+  if(!G)return;
+  const x0=Math.max(20,Math.min(G.W-20,tx+R(-G.W*.1,G.W*.1))),y0=G.gy-4,g=.06,vy=-Math.sqrt(2*g*Math.max(60,y0-ty));
+  rockets.push({x:x0,y:y0,vx:(tx-x0)/(-vy/g),vy,g,tr:[]});start();
+}
+const TYPES=['peony','peony','ring','willow','rainbow','heart','rainbow'];
+function burst(x,y){
+  const sc=G.sc*(G.W<640?.8:1),type=TYPES[Math.random()*TYPES.length|0],pick=()=>PAL[Math.random()*6|0],c1=pick(),c2=Math.random()<.5?'#fff3c4':pick();
+  const add=(vx,vy,col,o)=>sparks.push(Object.assign({x,y,vx,vy,col,life:1,decay:R(.009,.016),w:R(1.3,2.3),g:.035,drag:.982,gl:Math.random()<.25},o));
+  if(type==='rainbow')PAL.forEach((col,j)=>{for(let i=0;i<18;i++){const a=i/18*6.283+j*.17,sp=(1.5+j*.48)*sc;add(Math.cos(a)*sp,Math.sin(a)*sp,col,{decay:.011})}});
+  else if(type==='ring')for(let i=0;i<72;i++){const a=i/72*6.283,sp=3.7*sc;add(Math.cos(a)*sp,Math.sin(a)*sp,c1,{decay:.012})}
+  else if(type==='willow')for(let i=0;i<90;i++){const a=R(0,6.283),sp=R(.6,3.3)*sc;add(Math.cos(a)*sp,Math.sin(a)*sp,'#ffcf6b',{decay:R(.0045,.007),g:.028,drag:.972,w:1.3,gl:true})}
+  else if(type==='heart')for(let i=0;i<70;i++){const t=i/70*6.283,hx=16*Math.sin(t)**3,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));add(hx/16*3.3*sc,hy/16*3.3*sc,'#ff4d6d',{decay:.011,g:.02})}
+  else for(let i=0;i<100;i++){const a=R(0,6.283),sp=R(.8,4.4)*sc;add(Math.cos(a)*sp,Math.sin(a)*sp,i%2?c1:c2)}
+  flashes.push({x,y,life:1});
+  if(sparks.length>1800)sparks.splice(0,sparks.length-1800);
+}
+function paintFire(dt){
+  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(const f of flashes){const r=70*G.sc,gr=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,r);gr.addColorStop(0,`rgba(255,240,210,${(.45*f.life).toFixed(3)})`);gr.addColorStop(1,'rgba(255,240,210,0)');ctx.fillStyle=gr;ctx.fillRect(f.x-r,f.y-r,2*r,2*r);f.life-=.09*dt}
+  flashes=flashes.filter(f=>f.life>0);
+  for(let i=rockets.length-1;i>=0;i--){const q=rockets[i];q.tr.push(q.x,q.y);if(q.tr.length>14)q.tr.splice(0,2);q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;
+    ctx.strokeStyle='rgba(255,214,140,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(q.tr[0],q.tr[1]);for(let j=2;j<q.tr.length;j+=2)ctx.lineTo(q.tr[j],q.tr[j+1]);ctx.lineTo(q.x,q.y);ctx.stroke();
+    if(q.vy>=-.4){burst(q.x,q.y);rockets.splice(i,1)}}
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i],dr=Math.pow(p.drag,dt);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=p.decay*dt;
+    if(p.life<=0){sparks[i]=sparks[sparks.length-1];sparks.pop();continue}
+    ctx.globalAlpha=p.life*(p.gl&&Math.random()<.4?.35:1);ctx.strokeStyle=p.col;ctx.lineWidth=p.w;ctx.beginPath();ctx.moveTo(p.x-p.vx*2.6,p.y-p.vy*2.6);ctx.lineTo(p.x,p.y);ctx.stroke()}
+  ctx.globalAlpha=1;
+}
+function frame(now){
+  const dt=Math.min(2.5,Math.max(.2,(now-last)/16.67));last=now;
+  if(!RM){if(now>nextAuto){launchTo(...pickTarget());nextAuto=now+(now<barrageUntil?R(150,260):R(650,1400))}emit(now,dt)}
+  ctx.clearRect(0,0,G.W,G.H);paintFire(dt);paintWater(now,!RM);
+  if((!RM||rockets.length||sparks.length||flashes.length)&&visible&&!document.hidden)requestAnimationFrame(frame);else running=false;
+}
+function start(){if(!running&&G){running=true;last=performance.now();requestAnimationFrame(frame)}}
+
+/* ---------- confetti over the whole page ---------- */
+const cc=$('#confetti'),cg=cc.getContext('2d'),CC=[...PAL,'#f2c94c','#fff3c4','#ffffff'];
+let conf=[],cRun=false,CW=0,CH=0;
+function csize(){const d=Math.min(2,devicePixelRatio||1);CW=innerWidth;CH=innerHeight;cc.width=CW*d;cc.height=CH*d;cg.setTransform(d,0,0,d,0,0)}
+csize();addEventListener('resize',csize);
+function confetti(x,y,n,sp,top){
+  if(RM)return;
+  for(let i=0;i<n;i++){const p=top?{x:R(0,CW),y:R(-CH*.35,-10),vx:R(-1,1),vy:R(0,2)}:{x,y,vx:R(-7,7)*sp,vy:R(-13,-5)*sp};p.rot=R(0,6.28);p.vr=R(-.2,.2);p.w=R(6,11);p.h=R(4,7);p.c=CC[Math.random()*CC.length|0];p.wb=R(0,6.28);p.ws=R(.06,.14);conf.push(p)}
+  if(conf.length>520)conf.splice(0,conf.length-520);
+  if(!cRun){cRun=true;requestAnimationFrame(cf)}
+}
+function cf(){
+  cg.clearRect(0,0,CW,CH);
+  for(let i=conf.length-1;i>=0;i--){const p=conf[i];p.vy=Math.min(p.vy+.2,3.4);p.vx*=.98;p.wb+=p.ws;p.x+=p.vx+Math.sin(p.wb)*.9;p.y+=p.vy;p.rot+=p.vr;
+    if(p.y>CH+20){conf.splice(i,1);continue}
+    cg.save();cg.translate(p.x,p.y);cg.rotate(p.rot);cg.scale(1,Math.cos(p.wb*1.3));cg.fillStyle=p.c;cg.fillRect(-p.w/2,-p.h/2,p.w,p.h);cg.restore()}
+  if(conf.length)requestAnimationFrame(cf);else{cRun=false;cg.clearRect(0,0,CW,CH)}
+}
+
+/* ---------- air horns and a wind-up siren, synthesized ---------- */
+let AC=null;
+function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function sirens(){
+  const a=audio();if(!a)return;
+  try{
+    const t=a.currentTime+.05,out=a.createGain(),comp=a.createDynamicsCompressor();out.gain.value=.55;out.connect(comp);comp.connect(a.destination);
+    const horn=(t0,d)=>{const f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=2300;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.32,t0+.03);g.gain.setValueAtTime(.32,t0+d-.07);g.gain.exponentialRampToValueAtTime(.0001,t0+d);f.connect(g);g.connect(out);
+      [185,233,277].forEach(fr=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(fr*.92,t0);o.frequency.exponentialRampToValueAtTime(fr,t0+.07);o.connect(f);o.start(t0);o.stop(t0+d+.05)})};
+    horn(t,.3);horn(t+.42,.3);horn(t+.84,.95);
+    const s0=t+1.05,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=2800;
+    g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.2,s0+.5);g.gain.setValueAtTime(.2,s0+3.4);g.gain.exponentialRampToValueAtTime(.0001,s0+5.6);f.connect(g);g.connect(out);
+    [['sawtooth',1],['square',.3]].forEach(([ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;og.gain.value=v;o.frequency.setValueAtTime(110,s0);o.frequency.exponentialRampToValueAtTime(900,s0+2.3);o.frequency.setValueAtTime(900,s0+2.9);o.frequency.exponentialRampToValueAtTime(150,s0+5.6);o.connect(og);og.connect(f);o.start(s0);o.stop(s0+5.7)});
+  }catch(e){}
+}
+
+/* ---------- the show ---------- */
+let showing=false;
+const sirenBtn=$('#siren');
+function show(){
+  if(showing)return;showing=true;
+  const old=sirenBtn.textContent;sirenBtn.disabled=true;sirenBtn.textContent='Wee-oo, wee-oo!';
+  hero.classList.add('alarm');sirens();
+  barrageUntil=performance.now()+5200;nextAuto=0;
+  if(RM)[0,1,2].forEach(i=>setTimeout(()=>launchTo(...pickTarget()),i*500));
+  confetti(0,0,200,1,true);start();
+  setTimeout(()=>{hero.classList.remove('alarm');sirenBtn.disabled=false;sirenBtn.textContent=old;showing=false},6800);
+}
+sirenBtn.addEventListener('click',show);
+$('#launch').addEventListener('click',e=>{for(let i=0;i<5;i++)setTimeout(()=>launchTo(...pickTarget()),i*140);const r=e.currentTarget.getBoundingClientRect();confetti(r.left+r.width/2,r.top,50,.8)});
+hero.addEventListener('pointerdown',e=>{if(!G||e.target.closest('button'))return;const r=hero.getBoundingClientRect();launchTo(e.clientX-r.left,Math.min(e.clientY-r.top,G.gy-120))});
+$('#again').addEventListener('click',()=>{audio();scrollTo({top:0,behavior:RM?'auto':'smooth'});setTimeout(show,RM?0:800)});
+
+const LAPS=[
+  "Every question that felt brutal meant the test was climbing. You climbed with it.",
+  "Read the last sentence first. Strike two distractors. Trust your gut. Turns out that works.",
+  "Every miss on the review list was a future correct answer in disguise. Guess when they showed up.",
+  "Airway, breathing, circulation, celebration. In that order.",
+  "There's no rank above Registry Ready in the app. You found one anyway.",
+  "The Duty Call button paused your practice when the tones dropped. Next time they drop, they're toning out an EMT.",
+  "Somewhere, a 950 passing line is very proud of you.",
+  "Ice cream status: still owed."
+];
+let lap=0;const lapText=$('#lapText');
+$('#lapBtn').addEventListener('click',e=>{lap=(lap+1)%LAPS.length;lapText.textContent=LAPS[lap];lapText.classList.remove('in');void lapText.offsetWidth;lapText.classList.add('in');const r=e.currentTarget.getBoundingClientRect();confetti(r.left+r.width/2,r.top,60,.7)});
+
+/* letter board tiles + stamps: everything is visible at rest; they only flap and slam when first seen */
+let ti=0;
+document.querySelectorAll('.row').forEach(row=>{const t=row.textContent;row.textContent='';[...t].forEach(ch=>{const s=document.createElement('span');s.className=ch===' '?'t sp':'t';s.textContent=ch===' '?' ':ch;s.style.setProperty('--i',ti++);row.append(s)})});
+if(!RM){const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');seen.unobserve(e.target)}}),{threshold:.4});seen.observe($('#board'));seen.observe($('#doms'))}
+
+const ro=new ResizeObserver(()=>layout());ro.observe(hero);
+const vis=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()});vis.observe(hero);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible)start()});
+if(document.fonts)document.fonts.ready.then(()=>layout());
+setTimeout(()=>{if(!G)return;confetti(0,0,150,1,true);if(!RM){launchTo(...pickTarget());setTimeout(()=>launchTo(...pickTarget()),260)}},1150);
+}
+</script>
+</body>
+</html>
